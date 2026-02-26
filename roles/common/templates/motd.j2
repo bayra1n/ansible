@@ -1,0 +1,15 @@
+################################################################################
+#
+#  {{ motd_message }}
+#
+#  Hostname    : {{ ansible_hostname }}
+#  IP Address  : {{ ansible_default_ipv4.address | default('N/A') }}
+#  OS          : {{ ansible_distribution }} {{ ansible_distribution_version }}
+#  Managed by  : Ansible (Control Node)
+#  Last applied: {{ ansible_date_time.iso8601 }}
+#
+#  ⚠️  PERHATIAN: Server ini dikelola secara otomatis menggunakan Ansible.
+#      Perubahan manual di server ini MUNGKIN akan di-overwrite
+#      pada deployment berikutnya.
+#
+################################################################################

@@ -1,0 +1,13 @@
+# =============================================================
+# host_vars/vm-01.yml — Variabel khusus untuk vm-01 saja
+# Override variabel group jika diperlukan
+# =============================================================
+
+# Deskripsi server ini
+server_description: "Web Server Primary - VM 01"
+
+# Jika vm-01 punya konfigurasi khusus yang berbeda dari group
+# nginx_worker_connections: 2048  # Contoh override
+
+# Custom banner/MOTD
+motd_message: "Welcome to VM-01 (Primary Web Server) - Managed by Ansible"

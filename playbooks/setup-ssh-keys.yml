@@ -1,0 +1,34 @@
+# =============================================================
+# playbooks/setup-ssh-keys.yml
+# Playbook PERTAMA yang dijalankan untuk setup SSH key
+# Jalankan SEKALI dengan password:
+#   ansible-playbook playbooks/setup-ssh-keys.yml --ask-pass
+# =============================================================
+
+---
+- name: "[ INIT ] Distribute SSH public key to all servers"
+  hosts: all
+  gather_facts: false
+  become: true
+
+  vars:
+    # Path ke SSH public key di control node kamu
+    ssh_public_key_path: "~/.ssh/ansible_id_rsa.pub"
+
+  tasks:
+    - name: Ensure .ssh directory exists for ubuntu user
+      ansible.builtin.file:
+        path: /home/ubuntu/.ssh
+        state: directory
+        mode: "0700"
+        owner: ubuntu
+        group: ubuntu
+
+    - name: Add SSH public key to authorized_keys
+      ansible.posix.authorized_key:
+        user: ubuntu
+        state: present
+        key: "{{ lookup('file', ssh_public_key_path) }}"
+
+    - name: Test SSH connection (ping)
+      ansible.builtin.ping:

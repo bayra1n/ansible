@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ inventory_hostname }} — Managed by Ansible</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f0f2f5; }
+        .card { background: white; padding: 40px; border-radius: 12px; display: inline-block;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1); max-width: 600px; width: 100%; }
+        h1 { color: #2c3e50; } .badge { background: #27ae60; color: white;
+        padding: 4px 12px; border-radius: 20px; font-size: 14px; }
+        table { width: 100%; text-align: left; margin-top: 20px; border-collapse: collapse; }
+        td { padding: 8px; border-bottom: 1px solid #eee; }
+        td:first-child { font-weight: bold; color: #666; width: 40%; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>✅ Server Online</h1>
+        <span class="badge">Managed by Ansible</span>
+        <table>
+            <tr><td>Hostname</td><td>{{ inventory_hostname }}</td></tr>
+            <tr><td>IP Address</td><td>{{ ansible_host }}</td></tr>
+            <tr><td>OS</td><td>{{ ansible_distribution }} {{ ansible_distribution_version }}</td></tr>
+            <tr><td>Web Server</td><td>Nginx</td></tr>
+            <tr><td>Timezone</td><td>{{ timezone }}</td></tr>
+            <tr><td>Last Deploy</td><td>{{ ansible_date_time.iso8601 }}</td></tr>
+        </table>
+        <p style="color:#999;margin-top:20px;font-size:13px;">
+            Halaman ini di-deploy otomatis oleh Ansible
+        </p>
+    </div>
+</body>
+</html>

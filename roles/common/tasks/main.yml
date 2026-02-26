@@ -1,0 +1,62 @@
+# =============================================================
+# roles/common/tasks/main.yml
+# Task utama role "common" — dijalankan di SEMUA server
+# =============================================================
+
+---
+- name: Include OS-specific variables
+  ansible.builtin.include_vars:
+    file: "{{ ansible_os_family }}.yml"
+  ignore_errors: true
+  tags: always
+
+- name: Set timezone to Asia/Jakarta
+  community.general.timezone:
+    name: "{{ timezone }}"
+  notify: Restart chrony
+  tags: timezone
+
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  tags: packages
+
+- name: Install common packages
+  ansible.builtin.apt:
+    name: "{{ common_packages }}"
+    state: present
+  tags: packages
+
+- name: Configure UFW firewall
+  ansible.builtin.include_tasks: firewall.yml
+  tags: firewall
+
+- name: Harden SSH configuration
+  ansible.builtin.include_tasks: ssh-hardening.yml
+  tags: ssh
+
+- name: Configure NTP with chrony
+  ansible.builtin.include_tasks: ntp.yml
+  tags: ntp
+
+- name: Configure MOTD (Message of the Day)
+  ansible.builtin.template:
+    src: motd.j2
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: "0644"
+  tags: motd
+
+- name: Set system hostname
+  ansible.builtin.hostname:
+    name: "{{ inventory_hostname }}"
+  tags: hostname
+
+- name: Ensure /etc/hosts is updated
+  ansible.builtin.lineinfile:
+    path: /etc/hosts
+    line: "127.0.1.1 {{ inventory_hostname }}"
+    state: present
+  tags: hostname

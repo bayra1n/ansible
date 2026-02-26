@@ -1,0 +1,19 @@
+# =============================================================
+# roles/common/meta/main.yml — Metadata role
+# =============================================================
+
+---
+galaxy_info:
+  author: Bayu
+  description: Common base configuration for all Ubuntu servers
+  company: ""
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - "20.04"
+        - "22.04"
+        - "24.04"
+
+dependencies: []  # Role ini tidak bergantung pada role lain

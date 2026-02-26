@@ -1,0 +1,25 @@
+# =============================================================
+# playbooks/site.yml — Master playbook (entry point utama)
+# Jalankan: ansible-playbook playbooks/site.yml
+# =============================================================
+
+---
+# ── Apply common role ke semua server ────────────────────────
+- name: "[ SETUP ] Apply common configuration to all servers"
+  hosts: all
+  gather_facts: true
+  tags:
+    - common
+    - always
+  roles:
+    - role: common
+
+# ── Apply webserver role ke group webservers ─────────────────
+- name: "[ WEBSERVER ] Setup and configure Nginx on webservers"
+  hosts: webservers
+  gather_facts: true
+  tags:
+    - webserver
+    - nginx
+  roles:
+    - role: webserver

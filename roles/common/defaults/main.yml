@@ -1,0 +1,31 @@
+# =============================================================
+# roles/common/defaults/main.yml
+# Default values — bisa di-override oleh group_vars/host_vars
+# Prioritas paling rendah
+# =============================================================
+
+---
+timezone: Asia/Jakarta
+admin_user: ubuntu
+ntp_package: chrony
+ntp_service: chrony
+
+ssh_port: 22
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
+ssh_pubkey_authentication: "yes"
+ssh_max_auth_tries: 3
+
+firewall_allowed_ports:
+  - { port: 22, proto: tcp, comment: "SSH" }
+
+common_packages:
+  - curl
+  - wget
+  - vim
+  - htop
+  - git
+  - net-tools
+  - python3-pip
+
+motd_message: "This server is managed by Ansible. Manual changes may be overwritten."

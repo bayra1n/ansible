@@ -1,0 +1,21 @@
+# =============================================================
+# roles/webserver/defaults/main.yml
+# =============================================================
+
+---
+webserver_package: nginx
+webserver_service: nginx
+webserver_user: www-data
+webserver_group: www-data
+webserver_root: /var/www/html
+
+http_port: 80
+https_port: 443
+server_name: "{{ ansible_hostname }}"
+
+nginx_worker_processes: auto
+nginx_worker_connections: 1024
+nginx_keepalive_timeout: 65
+nginx_client_max_body_size: 10m
+nginx_gzip_enabled: true
+enable_https: false

@@ -1,0 +1,22 @@
+# =============================================================
+# roles/common/handlers/main.yml
+# Handler hanya dijalankan SEKALI di akhir play, jika ada notify
+# =============================================================
+
+---
+- name: Restart SSH
+  ansible.builtin.systemd:
+    name: ssh
+    state: restarted
+  listen: Restart SSH
+
+- name: Restart chrony
+  ansible.builtin.systemd:
+    name: chrony
+    state: restarted
+  listen: Restart chrony
+
+- name: Reload systemd daemon
+  ansible.builtin.systemd:
+    daemon_reload: true
+  listen: Reload systemd daemon

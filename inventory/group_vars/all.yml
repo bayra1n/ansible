@@ -1,0 +1,47 @@
+# =============================================================
+# group_vars/all.yml — Variabel yang berlaku untuk SEMUA host
+# =============================================================
+
+# Timezone server
+timezone: Asia/Jakarta
+
+# User admin yang dibuat di semua server
+admin_user: bayu
+admin_email: bayuktn@outlook.co.id
+
+# Versi paket umum
+ntp_package: chrony
+ntp_service: chronyd
+
+# Paket dasar yang selalu diinstall di semua server
+common_packages:
+  - curl
+  - wget
+  - git
+  - vim
+  - htop
+  - net-tools
+  - unzip
+  - ca-certificates
+  - gnupg
+  - lsb-release
+  - ufw
+  - fail2ban
+  - chrony
+  - python3-pip
+
+# Konfigurasi UFW Firewall
+firewall_allowed_ports:
+  - { port: 22, proto: tcp, comment: "SSH" }
+  - { port: 80, proto: tcp, comment: "HTTP" }
+  - { port: 443, proto: tcp, comment: "HTTPS" }
+
+# SSH hardening settings
+ssh_port: 22
+ssh_permit_root_login: "no"
+ssh_password_authentication: "no"
+ssh_pubkey_authentication: "yes"
+ssh_max_auth_tries: 3
+
+# Notifikasi (opsional, untuk Slack/email)
+# slack_webhook_url: "https://hooks.slack.com/..."

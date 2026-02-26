@@ -1,0 +1,7 @@
+# =============================================================
+# host_vars/vm-02.yml — Variabel khusus untuk vm-02 saja
+# =============================================================
+
+server_description: "Web Server Secondary - VM 02"
+
+motd_message: "Welcome to VM-02 (Secondary Web Server) - Managed by Ansible"

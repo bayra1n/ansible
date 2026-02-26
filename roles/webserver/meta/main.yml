@@ -1,0 +1,15 @@
+---
+galaxy_info:
+  author: Bayu
+  description: Nginx web server setup with security hardening
+  license: MIT
+  min_ansible_version: "2.10"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - "20.04"
+        - "22.04"
+        - "24.04"
+
+dependencies:
+  - role: common  # Webserver role butuh common role dijalankan dulu

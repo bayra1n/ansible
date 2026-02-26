@@ -1,0 +1,33 @@
+# =============================================================
+# roles/common/tasks/ntp.yml — Konfigurasi NTP dengan Chrony
+# =============================================================
+
+---
+- name: Ensure chrony is installed
+  ansible.builtin.apt:
+    name: chrony
+    state: present
+
+- name: Configure chrony NTP servers (Indonesia)
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: /etc/chrony/chrony.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart chrony
+
+- name: Ensure chrony service is started and enabled
+  ansible.builtin.systemd:
+    name: chrony
+    state: started
+    enabled: true
+
+- name: Check chrony sync status
+  ansible.builtin.command: chronyc tracking
+  register: chrony_status
+  changed_when: false
+
+- name: Show chrony status
+  ansible.builtin.debug:
+    var: chrony_status.stdout_lines

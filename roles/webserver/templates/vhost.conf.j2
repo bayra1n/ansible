@@ -1,0 +1,56 @@
+# Virtual Host — Dikonfigurasi oleh Ansible
+# Server: {{ inventory_hostname }} | IP: {{ ansible_host }}
+
+server {
+    listen {{ http_port }} default_server;
+    listen [::]:{{ http_port }} default_server;
+
+    server_name {{ server_name }};
+    root {{ webserver_root }};
+    index index.html index.htm;
+
+    # Access & Error logs per virtual host
+    access_log /var/log/nginx/{{ inventory_hostname }}-access.log;
+    error_log  /var/log/nginx/{{ inventory_hostname }}-error.log;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Blokir akses ke file tersembunyi
+    location ~ /\. {
+        deny all;
+        access_log off;
+        log_not_found off;
+    }
+
+    # Health check endpoint (berguna untuk load balancer)
+    location /health {
+        access_log off;
+        return 200 "healthy\n";
+        add_header Content-Type text/plain;
+    }
+
+{% if enable_https %}
+    # Redirect HTTP ke HTTPS
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen {{ https_port }} ssl;
+    listen [::]:{{ https_port }} ssl;
+
+    server_name {{ server_name }};
+    root {{ webserver_root }};
+    index index.html index.htm;
+
+    ssl_certificate     {{ ssl_cert_path }};
+    ssl_certificate_key {{ ssl_key_path }};
+    ssl_protocols       TLSv1.2 TLSv1.3;
+    ssl_ciphers         HIGH:!aNULL:!MD5;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+{% endif %}
+}

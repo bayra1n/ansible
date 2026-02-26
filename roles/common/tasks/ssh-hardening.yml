@@ -1,0 +1,36 @@
+# =============================================================
+# roles/common/tasks/ssh-hardening.yml — Hardening SSH
+# =============================================================
+
+---
+- name: Backup original sshd_config
+  ansible.builtin.copy:
+    src: /etc/ssh/sshd_config
+    dest: /etc/ssh/sshd_config.bak
+    remote_src: true
+    force: false  # Hanya backup sekali, tidak overwrite backup yang sudah ada
+
+- name: Configure SSH hardening settings
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "{{ item.regexp }}"
+    line: "{{ item.line }}"
+    state: present
+    backup: true
+  loop:
+    - { regexp: "^#?Port ", line: "Port {{ ssh_port }}" }
+    - { regexp: "^#?PermitRootLogin ", line: "PermitRootLogin {{ ssh_permit_root_login }}" }
+    - { regexp: "^#?PasswordAuthentication ", line: "PasswordAuthentication {{ ssh_password_authentication }}" }
+    - { regexp: "^#?PubkeyAuthentication ", line: "PubkeyAuthentication {{ ssh_pubkey_authentication }}" }
+    - { regexp: "^#?MaxAuthTries ", line: "MaxAuthTries {{ ssh_max_auth_tries }}" }
+    - { regexp: "^#?X11Forwarding ", line: "X11Forwarding no" }
+    - { regexp: "^#?AllowTcpForwarding ", line: "AllowTcpForwarding no" }
+    - { regexp: "^#?ClientAliveInterval ", line: "ClientAliveInterval 300" }
+    - { regexp: "^#?ClientAliveCountMax ", line: "ClientAliveCountMax 2" }
+  notify: Restart SSH
+
+- name: Validate sshd_config syntax
+  ansible.builtin.command: sshd -t
+  changed_when: false
+  register: sshd_test
+  failed_when: sshd_test.rc != 0

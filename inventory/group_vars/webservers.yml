@@ -1,0 +1,33 @@
+# =============================================================
+# group_vars/webservers.yml — Variabel khusus group webservers
+# =============================================================
+
+# Web server yang digunakan (nginx / apache2)
+webserver_package: nginx
+webserver_service: nginx
+webserver_user: www-data
+webserver_group: www-data
+
+# Direktori web root
+webserver_root: /var/www/html
+
+# Port yang digunakan
+http_port: 80
+https_port: 443
+
+# Nama domain / server name (ganti sesuai kebutuhan)
+server_name: "{{ ansible_hostname }}.example.com"
+
+# Aktifkan HTTPS? (butuh SSL cert)
+enable_https: false
+ssl_cert_path: /etc/ssl/certs/server.crt
+ssl_key_path: /etc/ssl/private/server.key
+
+# Konfigurasi Nginx
+nginx_worker_processes: auto
+nginx_worker_connections: 1024
+nginx_keepalive_timeout: 65
+nginx_client_max_body_size: 10m
+
+# Enable gzip compression
+nginx_gzip_enabled: true
